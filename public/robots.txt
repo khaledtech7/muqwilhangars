@@ -1,0 +1,47 @@
+# robots.txt for muqwilhangars.com
+User-agent: *
+Allow: /
+
+# Disallow image directories from being indexed (they show Index of pages)
+Disallow: /canopies/
+Disallow: /cladding/
+Disallow: /DetailedServices/
+Disallow: /doors/
+Disallow: /fencing/
+Disallow: /Gallery/
+Disallow: /LaserShutters/
+Disallow: /projects/
+Disallow: /SandwichPanel/
+Disallow: /services/
+Disallow: /shutters/
+Disallow: /WarehousesDetail/
+Disallow: /icon/
+
+# But allow the actual image files to be crawled
+Allow: /*.webp$
+Allow: /*.jpg$
+Allow: /*.png$
+Allow: /*.svg$
+Allow: /*.ico$
+
+# Disallow admin or private areas if any
+Disallow: /api/
+Disallow: /admin/
+
+# Allow all important bots
+User-agent: Googlebot
+Allow: /
+Crawl-delay: 0
+
+User-agent: Bingbot
+Allow: /
+Crawl-delay: 0
+
+User-agent: Twitterbot
+Allow: /
+
+User-agent: facebookexternalhit
+Allow: /
+
+# Sitemap location
+Sitemap: https://muqwilhangars.com/sitemap.xml

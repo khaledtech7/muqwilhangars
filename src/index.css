@@ -1,0 +1,307 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* تحميل خط Amiri محلياً من ملفات الخطوط */
+@font-face {
+  font-family: 'Amiri';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/amiri-regular.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'Amiri';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/fonts/amiri-bold.ttf') format('truetype');
+}
+
+/* تطبيق خط Amiri على جميع العناصر مع fallback fonts */
+html, body, * {
+  font-family: 'Amiri', 'Times New Roman', 'Times', serif !important;
+}
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 24 9% 10%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 24 9% 10%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 24 9% 10%;
+
+    --primary: 0 45% 25%;
+    --primary-foreground: 0 0% 98%;
+    --primary-hover: 0 45% 20%;
+
+    --secondary: 40 95% 55%;
+    --secondary-foreground: 24 9% 10%;
+    --secondary-hover: 40 95% 45%;
+
+    --muted: 24 6% 93%;
+    --muted-foreground: 25 5% 45%;
+
+    --accent: 40 95% 55%;
+    --accent-foreground: 24 9% 10%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 24 6% 88%;
+    --input: 24 6% 88%;
+    --ring: 0 45% 25%;
+
+    --radius: 0.75rem;
+    
+    --gradient-hero: linear-gradient(135deg, hsl(0 45% 15% / 0.95), hsl(0 45% 30% / 0.85));
+    --gradient-accent: linear-gradient(135deg, hsl(40 95% 55%), hsl(40 95% 65%));
+    --shadow-elegant: 0 10px 40px -10px hsl(0 45% 25% / 0.3);
+    --shadow-card: 0 4px 20px hsl(0 0% 0% / 0.08);
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 24 9% 8%;
+    --foreground: 0 0% 98%;
+
+    --card: 24 9% 10%;
+    --card-foreground: 0 0% 98%;
+
+    --popover: 24 9% 10%;
+    --popover-foreground: 0 0% 98%;
+
+    --primary: 0 45% 35%;
+    --primary-foreground: 0 0% 98%;
+    --primary-hover: 0 45% 30%;
+
+    --secondary: 40 95% 60%;
+    --secondary-foreground: 24 9% 10%;
+    --secondary-hover: 40 95% 50%;
+
+    --muted: 24 9% 15%;
+    --muted-foreground: 25 5% 60%;
+
+    --accent: 40 95% 60%;
+    --accent-foreground: 24 9% 10%;
+
+    --destructive: 0 62% 50%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 24 9% 20%;
+    --input: 24 9% 20%;
+    --ring: 0 45% 35%;
+    
+    --gradient-hero: linear-gradient(135deg, hsl(0 45% 10% / 0.98), hsl(0 45% 25% / 0.9));
+    --gradient-accent: linear-gradient(135deg, hsl(40 95% 50%), hsl(40 95% 60%));
+    --shadow-elegant: 0 10px 40px -10px hsl(0 45% 15% / 0.5);
+    --shadow-card: 0 4px 20px hsl(0 0% 0% / 0.4);
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    direction: rtl;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1 {
+    @apply font-extrabold text-4xl md:text-5xl lg:text-6xl leading-tight;
+  }
+
+  h2 {
+    @apply font-bold text-3xl md:text-4xl lg:text-5xl leading-tight;
+  }
+
+  h3 {
+    @apply font-bold text-2xl md:text-3xl leading-snug;
+  }
+
+  h4, h5, h6 {
+    @apply font-bold text-xl md:text-2xl leading-snug;
+  }
+
+  p {
+    @apply text-base md:text-lg leading-relaxed;
+  }
+}
+
+@layer utilities {
+  .animate-fade-in {
+    animation: fadeIn 0.6s ease-out forwards;
+  }
+  
+  .animate-fade-in-up {
+    animation: fadeInUp 0.8s ease-out forwards;
+  }
+  
+  .animate-scale-in {
+    animation: scaleIn 0.5s ease-out forwards;
+  }
+
+  .animate-slide-in {
+    animation: slideIn 0.7s ease-out forwards;
+  }
+
+  .hover-lift {
+    @apply transition-all duration-500 ease-out hover:-translate-y-3 hover:shadow-2xl;
+  }
+
+  .hover-scale {
+    @apply transition-transform duration-300 ease-out hover:scale-105;
+  }
+
+  .gradient-hero {
+    background: var(--gradient-hero);
+  }
+
+  .gradient-accent {
+    background: var(--gradient-accent);
+  }
+
+  .text-shadow {
+    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.4);
+  }
+
+  .text-shadow-sm {
+    text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.3);
+  }
+
+  .glass-effect {
+    @apply backdrop-blur-md bg-background/80 border border-border/50;
+  }
+
+  .card-modern {
+    @apply rounded-2xl p-6 transition-all duration-300 hover:shadow-lg;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes whatsappPulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgba(37, 211, 102, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
+  }
+}
+
+/* Performance optimizations to prevent forced reflows */
+@layer utilities {
+  .embla,
+  .embla__viewport,
+  .embla__container {
+    will-change: transform;
+    contain: layout style;
+  }
+
+  .embla__slide {
+    will-change: transform, opacity;
+    contain: layout style paint;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    transform: translateZ(0);
+    -webkit-transform: translateZ(0);
+  }
+
+  /* Optimize carousel images to prevent layout shifts */
+  .embla__slide img {
+    content-visibility: auto;
+    contain-intrinsic-size: 500px 600px;
+    image-rendering: -webkit-optimize-contrast;
+    image-rendering: crisp-edges;
+  }
+  
+  /* Smooth transitions for carousel */
+  .embla__container {
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  }
+}
+
